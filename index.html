@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEMM IA</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;padding:20px}
+h1{color:#ff7a00}
+.msg{background:#222;padding:12px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+.me{background:#ff7a00;color:#000}
+form{display:flex;gap:10px}
+input{flex:1;padding:14px;border-radius:12px;border:none}
+button{padding:14px;border:none;border-radius:12px;background:#ff7a00;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>LEMM IA</h1>
+<div id="chat"><div class="msg">Bonjour, pose-moi ta question.</div></div>
+<form id="form">
+<input id="input" placeholder="Ecris ton message...">
+<button>Envoyer</button>
+</form>
+<script>
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = document.getElementById('input');
+  const text = input.value.trim();
+  if (!text) return;
+  document.getElementById('chat').innerHTML += `<div class="msg me">${text}</div>`;
+  input.value = '';
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({message: text})
+  });
+  const data = await res.json();
+  document.getElementById('chat').innerHTML += `<div class="msg">${data.reply}</div>`;
+});
+</script>
+</body>
+</html>
