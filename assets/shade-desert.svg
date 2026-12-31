@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="450" x2="450" y1="0" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4DFC0"/>
+      <stop offset=".62" stop-color="#DFC092"/>
+      <stop offset="1" stop-color="#B98251"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#FFF6D9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#F8E5B9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dune" x1="450" x2="450" y1="520" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBD1A5"/>
+      <stop offset="1" stop-color="#BD8958"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v1100H0z"/>
+  <circle cx="680" cy="248" r="206" fill="url(#sun)"/>
+  <circle cx="680" cy="248" r="70" fill="#FFF1CD" fill-opacity=".64"/>
+  <path fill="#C99C6B" fill-opacity=".56" d="M0 560c176-104 340-85 488 8 153 95 275 85 412-30v562H0z"/>
+  <path fill="#E9CCA0" d="M0 681c177-124 359-132 531-38 140 76 246 76 369 8v449H0z"/>
+  <path fill="url(#dune)" d="M0 811c160-83 328-92 490-19 157 71 268 66 410-15v338H0z"/>
+  <path stroke="#F7E4C3" stroke-opacity=".62" stroke-width="3" d="M62 791c139-62 260-69 373-24"/>
+  <path stroke="#EAD1A8" stroke-opacity=".7" stroke-width="2" d="M523 701c111 40 216 38 329-16"/>
+  <g stroke="#765336" stroke-linecap="round" stroke-opacity=".5" stroke-width="4">
+    <path d="M96 977c4-76-5-117-32-159m32 111 31-54m-31 25-29-38"/>
+    <path d="M828 1022c-4-68 7-113 34-152m-32 110-30-47m29 22 30-38"/>
+  </g>
+  <g fill="#F4E4C7" fill-opacity=".8">
+    <circle cx="161" cy="896" r="4"/>
+    <circle cx="719" cy="874" r="3"/>
+    <circle cx="780" cy="936" r="4"/>
+    <circle cx="222" cy="1027" r="3"/>
+  </g>
+</svg>
