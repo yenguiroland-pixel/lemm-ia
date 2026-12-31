@@ -89,14 +89,43 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
-        body = json.loads(self.rfile.read(length) or b"{}")
+        try:
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except Exception:
+            body = {}
+
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+
+        if isinstance(body.get("messages"), list) and body["messages"]:
+            for m in body["messages"]:
+                if isinstance(m, dict) and m.get("content"):
+                    role = m.get("role", "user")
+                    if role not in ("user", "assistant"):
+                        role = "user"
+                    messages.append({"role": role, "content": str(m["content"])})
+        else:
+            if isinstance(body.get("history"), list):
+                for m in body["history"]:
+                    if isinstance(m, dict) and m.get("content"):
+                        role = m.get("role", "user")
+                        if role not in ("user", "assistant"):
+                            role = "user"
+                        messages.append({"role": role, "content": str(m["content"])})
+            text = (
+                body.get("message")
+                or body.get("question")
+                or body.get("prompt")
+                or body.get("input")
+                or body.get("text")
+                or ""
+            )
+            messages.append({"role": "user", "content": str(text)})
+
         payload = json.dumps({
             "model": "openai/gpt-oss-20b",
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": body.get("message", "")}
-            ]
+            "messages": messages
         }).encode()
+
         req = urllib.request.Request(
             "https://api.groq.com/openai/v1/chat/completions",
             data=payload,
@@ -109,7 +138,14 @@ class Handler(BaseHTTPRequestHandler):
             reply = f"Erreur Groq {e.code}: {e.read().decode()[:300]}"
         except Exception as e:
             reply = f"Erreur detail: {e}"
-        data = json.dumps({"reply": reply}).encode()
+
+        data = json.dumps({
+            "reply": reply,
+            "answer": reply,
+            "response": reply,
+            "message": reply,
+            "content": reply
+        }).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
