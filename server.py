@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         req = urllib.request.Request(
             "https://api.groq.com/openai/v1/chat/completions",
             data=payload,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}", "User-Agent": "Mozilla/5.0"}
         )
         try:
             with urllib.request.urlopen(req) as r:
