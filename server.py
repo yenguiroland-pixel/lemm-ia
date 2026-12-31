@@ -70,10 +70,20 @@ Ne prétends jamais avoir ouvert une page ou exécuté une action technique que 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        with open("index.html", "rb") as f:
+        import mimetypes
+        path = self.path.split("?")[0]
+        if path == "/":
+            path = "/index.html"
+        file_path = os.path.normpath("." + path)
+        if not os.path.isfile(file_path):
+            self.send_response(404)
+            self.end_headers()
+            return
+        with open(file_path, "rb") as f:
             data = f.read()
+        content_type = mimetypes.guess_type(file_path)[0] or "application/octet-stream"
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.end_headers()
         self.wfile.write(data)
 
