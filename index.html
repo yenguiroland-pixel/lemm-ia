@@ -1,42 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEMM IA</title>
-<style>
-body{font-family:Arial;background:#111;color:#fff;padding:20px}
-h1{color:#ff7a00}
-.msg{background:#222;padding:12px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
-.me{background:#ff7a00;color:#000}
-form{display:flex;gap:10px}
-input{flex:1;padding:14px;border-radius:12px;border:none}
-button{padding:14px;border:none;border-radius:12px;background:#ff7a00;font-weight:bold}
-</style>
-</head>
-<body>
-<h1>LEMM IA</h1>
-<div id="chat"><div class="msg">Bonjour, pose-moi ta question.</div></div>
-<form id="form">
-<input id="input" placeholder="Ecris ton message...">
-<button>Envoyer</button>
-</form>
-<script>
-document.getElementById('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const input = document.getElementById('input');
-  const text = input.value.trim();
-  if (!text) return;
-  document.getElementById('chat').innerHTML += `<div class="msg me">${text}</div>`;
-  input.value = '';
-  const res = await fetch('/api/chat', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({message: text})
-  });
-  const data = await res.json();
-  document.getElementById('chat').innerHTML += `<div class="msg">${data.reply}</div>`;
-});
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <meta
+      name="description"
+      content="LEMM Shop à Brazzaville : stylos à sourcils SUAKE, teintes marron et noir. Commande simple par WhatsApp et paiement à la livraison."
+    />
+    <title>LEMM Shop — Beauté, style, confiance</title>
+    <link rel="preload" as="image" href="assets/brow-hero.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <div class="announcement">
+      <span>Livraison à domicile à Brazzaville</span>
+      <span aria-hidden="true">·</span>
+      <span>Paiement à la livraison</span>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#accueil" aria-label="LEMM Shop, accueil">
+          <img class="brand-logo" src="assets/lemm-logo.jpg" alt="" />
+          <span class="wordmark-copy"><span class="wordmark-main">LEMM</span><span class="wordmark-sub">SHOP <i>·</i> BEAUTÉ &amp; STYLE</span></span>
+        </a>
+
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="#produits">Produits</a>
+          <a href="#notre-promesse">La différence</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" id="favorites-toggle" type="button" aria-label="Afficher les favoris" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
+            <span class="count-badge" id="favorite-count">0</span>
+          </button>
+          <button class="icon-button cart-toggle" type="button" aria-label="Ouvrir le panier">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="count-badge" id="cart-count">0</span>
+          </button>
+          <a class="button button-dark header-order" href="https://wa.me/242069043755" target="_blank" rel="noopener noreferrer">
+            Commander <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero section-wrap" id="accueil">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Beauté · Style · Confiance</p>
+          <h1>Le détail qui<br />révèle <em>votre beauté.</em></h1>
+          <p class="hero-description">
+            Des sourcils naturellement dessinés, en quelques gestes. Découvrez le stylo SUAKE 4 pointes, disponible en marron et en noir.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#produits">Découvrir le produit <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://wa.me/242069043755?text=Bonjour%20LEMM%20Shop%20%21" target="_blank" rel="noopener noreferrer">Une question ? Écrivez-nous</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-stars" aria-label="Note de 4,9 sur 5">★★★★★</div>
+            <span>Apprécié par nos clientes à Brazzaville</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="assets/brow-hero.jpg" alt="Stylos à sourcils SUAKE marron et noir" fetchpriority="high" />
+          </div>
+          <div class="hero-note">
+            <span class="note-mark" aria-hidden="true">✦</span>
+            <span>Un regard défini.<br /><strong>Un effet naturel.</strong></span>
+          </div>
+          <div class="hero-index" aria-hidden="true">01 <span>/</span> 03</div>
+        </div>
+      </section>
+
+      <section class="benefit-strip" aria-label="Informations de commande">
+        <div><span class="benefit-icon" aria-hidden="true">01</span><span>Commande simple sur WhatsApp</span></div>
+        <div><span class="benefit-icon" aria-hidden="true">02</span><span>Livraison à domicile à Brazzaville</span></div>
+        <div><span class="benefit-icon" aria-hidden="true">03</span><span>Paiement à la livraison</span></div>
+      </section>
+
+      <section class="product-section section-wrap" id="produits">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> La sélection LEMM</p>
+            <h2>Le geste beauté<br /><em>au quotidien.</em></h2>
+          </div>
+          <p class="section-intro">Une pointe quatre traits pour dessiner des sourcils nets et naturels. Choisissez la teinte qui vous ressemble.</p>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-symbol" aria-hidden="true">♡</p>
+          <h3>Aucun favori pour l’instant</h3>
+          <p>Touchez le cœur d’une teinte pour l’ajouter à vos favoris.</p>
+          <button class="text-link favorites-reset" type="button">Afficher toutes les teintes</button>
+        </div>
+      </section>
+
+      <section class="photo-gallery section-wrap" id="product-gallery" aria-label="Photos du stylo SUAKE">
+        <div class="photo-gallery-grid">
+          <figure class="photo-frame shade-gallery-card" data-shade="marron">
+            <img class="shade-gallery-image" src="assets/product-marron.png" alt="Stylo SUAKE marron seul, en entier" loading="lazy" />
+            <figcaption class="shade-gallery-caption">Marron</figcaption>
+          </figure>
+          <figure class="photo-frame shade-gallery-card" data-shade="noir">
+            <img class="shade-gallery-image" src="assets/product-noir.png" alt="Stylo SUAKE noir seul, en entier" loading="lazy" />
+            <figcaption class="shade-gallery-caption">Noir</figcaption>
+          </figure>
+          <figure class="photo-frame shade-gallery-card">
+            <img class="shade-gallery-image" src="assets/brow-swatches.jpg" alt="Les stylos SUAKE marron et noir avec des exemples de traits sur les sourcils" loading="lazy" />
+            <figcaption class="shade-gallery-caption">Les deux stylos en situation</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story-section" id="notre-promesse">
+        <div class="story-image">
+          <img src="assets/brow-comparison.jpg" alt="Comparaison avant et après : sourcils naturels, entièrement visibles" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> La différence LEMM</p>
+          <h2>Précision.<br />Confiance.<br /><em>Vous.</em></h2>
+          <p>Les quatre pointes tracent des traits fins qui imitent les poils du sourcil. La formule est waterproof, avec une tenue annoncée jusqu’à 24 heures.</p>
+          <ul class="feature-list">
+            <li><span aria-hidden="true">✓</span> Effet naturel, poil par poil</li>
+            <li><span aria-hidden="true">✓</span> Application simple au quotidien</li>
+            <li><span aria-hidden="true">✓</span> Deux teintes : marron et noir</li>
+          </ul>
+          <a class="button button-light" href="#produits">Trouver ma teinte <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="how-section section-wrap">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> En toute simplicité</p>
+            <h2>Comment <em>commander ?</em></h2>
+          </div>
+          <p class="section-intro">Quelques étapes, et votre commande est prête.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><h3>Choisissez</h3><p>Sélectionnez votre teinte et ajoutez-la au panier.</p></article>
+          <article class="step-card"><span class="step-number">02</span><h3>Confirmez</h3><p>Envoyez votre commande préremplie sur WhatsApp.</p></article>
+          <article class="step-card"><span class="step-number">03</span><h3>Recevez</h3><p>Faites-vous livrer à domicile à Brazzaville et payez à la réception.</p></article>
+        </div>
+      </section>
+
+      <section class="review-section" id="avis">
+        <div class="review-inner section-wrap">
+          <div class="review-score">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Elles en parlent</p>
+            <strong>4,9<span>/5</span></strong>
+            <div class="trust-stars" aria-hidden="true">★★★★★</div>
+            <p>La confiance se construit avec chaque cliente.</p>
+          </div>
+          <figure class="review-quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>Mes sourcils sont enfin parfaits, on dirait du naturel !</blockquote>
+            <figcaption><span class="review-avatar">G</span><span><strong>Grâce</strong><small>Cliente à Brazzaville</small></span></figcaption>
+            <a class="review-link" href="https://wa.me/242069043755?text=Bonjour%20LEMM%20Shop%2C%20je%20souhaite%20laisser%20un%20avis." target="_blank" rel="noopener noreferrer">Laisser un avis <span aria-hidden="true">↗</span></a>
+          </figure>
+        </div>
+      </section>
+
+      <section class="faq-section section-wrap" id="contact">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Besoin d’aide ?</p>
+            <h2>Vos questions,<br /><em>nos réponses.</em></h2>
+          </div>
+          <a class="text-link" href="https://wa.me/242069043755" target="_blank" rel="noopener noreferrer">Contacter la boutique ↗</a>
+        </div>
+        <div class="faq-list">
+          <details><summary>Comment choisir ma teinte ?<span aria-hidden="true">+</span></summary><p>Choisissez Marron pour un rendu doux ou Noir pour une définition plus marquée. Si vous hésitez, écrivez-nous sur WhatsApp.</p></details>
+          <details><summary>Quels sont les moyens de paiement ?<span aria-hidden="true">+</span></summary><p>Le paiement se fait à la livraison. Les modalités sont confirmées avec vous sur WhatsApp au moment de la commande.</p></details>
+          <details><summary>Où livrez-vous ?<span aria-hidden="true">+</span></summary><p>La livraison à domicile est proposée à Brazzaville. Contactez la boutique pour confirmer votre zone et les délais.</p></details>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="closing-inner section-wrap">
+          <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Votre routine, rehaussée</p><h2>Prête à révéler<br /><em>votre regard ?</em></h2></div>
+          <a class="button button-light" href="#produits">Découvrir les teintes <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main section-wrap">
+        <a class="wordmark wordmark-footer" href="#accueil" aria-label="LEMM Shop, retour en haut">
+          <img class="brand-logo" src="assets/lemm-logo.jpg" alt="" /><span class="wordmark-copy"><span class="wordmark-main">LEMM</span><span class="wordmark-sub">SHOP <i>·</i> BEAUTÉ &amp; STYLE</span></span>
+        </a>
+        <p>La beauté, avec confiance.<br />Brazzaville, République du Congo.<br /><a class="footer-phone" href="https://wa.me/242069043755">WhatsApp : 06 904 37 55</a></p>
+        <div class="footer-links"><a href="#produits">Produits</a><a href="#notre-promesse">Notre promesse</a><a href="https://wa.me/242069043755" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+      </div>
+      <div class="footer-bottom section-wrap"><span>© <span id="current-year"></span> LEMM Shop</span><span>Livraison à domicile · Paiement à la livraison</span></div>
+    </footer>
+
+    <dialog class="drawer" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="dialog-header"><div><p class="eyebrow">Votre sélection</p><h2 id="cart-title">Votre panier</h2></div><button class="icon-button dialog-close" type="button" aria-label="Fermer le panier">×</button></div>
+      <div class="cart-body" id="cart-body"></div>
+      <div class="cart-footer" id="cart-footer"></div>
+    </dialog>
+
+    <dialog class="assistant-dialog" id="assistant-dialog" aria-labelledby="assistant-title">
+      <div class="dialog-header assistant-header"><div><p class="eyebrow">Conseil beauté</p><h2 id="assistant-title">Assistante LEMM</h2></div><button class="icon-button dialog-close" type="button" aria-label="Fermer l’assistante">×</button></div>
+      <div class="chat-messages" id="chat-messages" aria-live="polite">
+        <p class="chat-bubble">Bonjour ! Je peux vous renseigner sur les teintes, les prix et la livraison.</p>
+      </div>
+      <div class="quick-questions">
+        <button type="button" data-question="Quels sont les prix ?">Les prix</button>
+        <button type="button" data-question="Comment choisir ma teinte ?">Choisir ma teinte</button>
+        <button type="button" data-question="Livraison et paiement ?">Livraison</button>
+      </div>
+      <p class="assistant-disclaimer">Vos messages sont transmis à l’assistante LEMM IA ; n’envoyez pas d’informations sensibles. La boutique confirme la disponibilité et les modalités.</p>
+      <form class="chat-form" id="chat-form"><label class="visually-hidden" for="chat-input">Votre question</label><input id="chat-input" type="text" maxlength="1200" placeholder="Écrivez votre question…" autocomplete="off" /><button class="button button-dark" type="submit" aria-label="Envoyer le message">Envoyer</button></form>
+    </dialog>
+
+    <button class="assistant-fab" id="assistant-open" type="button" aria-label="Ouvrir l’assistante LEMM">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+      <span>Un conseil ?</span>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
