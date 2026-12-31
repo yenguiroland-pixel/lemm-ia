@@ -1,4 +1,4 @@
-import os, json, urllib.request
+import os, json, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 API_KEY = os.environ.get("GROQ_API_KEY")
@@ -30,8 +30,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with urllib.request.urlopen(req) as r:
                 reply = json.loads(r.read())["choices"][0]["message"]["content"]
-        except Exception:
-            reply = "Erreur : verifie GROQ_API_KEY dans Render."
+        except urllib.error.HTTPError as e:
+            reply = f"Erreur Groq {e.code}: {e.read().decode()[:300]}"
+        except Exception as e:
+            reply = f"Erreur detail: {e}"
         data = json.dumps({"reply": reply}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
