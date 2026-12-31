@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length) or b"{}")
         payload = json.dumps({
-            "model": "llama-3.1-8b-instant",
+            "model": "openai/gpt-oss-20b",
             "messages": [
                 {"role": "system", "content": "Tu es l'assistant IA de LEMM. Reponds en francais, simplement."},
                 {"role": "user", "content": body.get("message", "")}
