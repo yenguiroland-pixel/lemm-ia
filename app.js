@@ -1,4 +1,23 @@
-// Change these values here; GitHub Pages does not provide a shared settings database.
+// Mouvement au scroll LEMM
+(() => {
+  const targets = document.querySelectorAll(
+    ".hero-copy > *, .hero-image-frame, main .section-heading, main article, main .photo-frame, main details, .trust-item, .review-card, .faq-item"
+  );
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("lemm-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach((el, i) => {
+    el.classList.add("lemm-reveal");
+    el.style.transitionDelay = `${(i % 3) * 90}ms`;
+    observer.observe(el);
+  });
+})();// Change these values here; GitHub Pages does not provide a shared settings database.
 const SHOP = {
   name: "LEMM Shop",
   city: "Brazzaville",

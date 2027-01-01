@@ -20,6 +20,31 @@
   .chat-bubble {
     font-size: 14.5px !important;
   }
+}/* Mouvement au scroll LEMM */
+.lemm-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.lemm-reveal.lemm-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.photo-frame.lemm-reveal,
+.product-card.lemm-reveal {
+  transform: translateY(34px) scale(.98);
+}
+.photo-frame.lemm-reveal.lemm-visible,
+.product-card.lemm-reveal.lemm-visible {
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lemm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }:root {
   color-scheme: light;
   --ink: #211a17;
